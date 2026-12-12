@@ -24,7 +24,8 @@ Repo for the **AI/ML Explainer** channel (tagline "AI, explained visually"). Por
 - Episodes: 00-channel-intro (60 s looping intro, standalone legacy script), 01-cnn-edge-detection.
 - Workflow: script → `explainer voice` → scene timed from timings.json (`tl.word(n, "phrase")`) →
   `explainer stills` (look at them!) → `explainer render` in the background → `explainer publish`.
-- Kokoro: speed 1.0 ≈ 175 wpm once silence is trimmed (1.15 gave 191 wpm, too fast). ~150 words fit 59 s.
+- Kokoro: speed 0.95 ≈ 174 wpm once silence is trimmed (1.15 gave 191 wpm, too fast). Ep 01 uses ~146 simple
+  words, target_total 58 (≈1 s pauses between beats) so the narration ends at 57.5 s and the end card breathes.
   It says "AI/ML" as "A-I, M-L"; pronunciation overrides go in episode.toml `[voice.pronunciations]`.
 - macOS `say` voices sound robotic (no Premium voices installed); kept only as a fallback engine.
 - Keyframe interpolation: the preference `keyframe_new_interpolation_type` is IGNORED in background
@@ -37,7 +38,10 @@ Repo for the **AI/ML Explainer** channel (tagline "AI, explained visually"). Por
 - Title text is one object per letter, align_y="BOTTOM_BASELINE" for a shared baseline.
 - Run Blender with `--python-exit-code 1` so a script error fails the run (the CLI does).
 - In zsh an unquoted `$VAR` holding "-f 1 -f 2" is NOT split into arguments: list the frames explicitly.
-- Eevee with motion blur (shutter 0.3) renders about 0.3 s/frame: 60 s takes about 9 min. Run in the background.
+- Clean look (user feedback: the first render was too bright and hazy): Standard view transform, bloom
+  threshold 1.0, emission <= 1 for panels/text, 1.5-2.5 for lines. 64 samples, filter_size 1.15, CRF
+  PERC_LOSSLESS. See docs/style-guide.md.
+- Eevee with motion blur (shutter 0.25) renders about 0.3 s/frame: 60 s takes about 9 min. Run in the background.
 - Blender 5.x prints DeprecationWarnings for use_nodes / compositing_node_group; these are harmless.
 - Next up: 15 s vertical Short (1080x1920) from episode 01; then episode 02 ("how a GPU runs a neural
   network" or another real-device explainer).

@@ -33,13 +33,13 @@ F, END = tl.frame, tl.end_frame
 scene = reset_scene()
 configure_render(scene, tl.fps, END)
 configure_video_output(scene, str(REPO_ROOT / "renders" / EPISODE_DIR.name / f"{EPISODE_DIR.name}_"))
-add_glow(scene)
+add_glow(scene, strength=0.3, size=0.35, threshold=1.0)
 add_voiceover(scene, tl.audio_path)
 
-line = emission_material("Line", palette.CYAN, 7)
-label_mat = emission_material("Label", palette.WHITE, 3)
-underline = emission_material("Underline", palette.MAGENTA, 8)
-star = emission_material("Star", palette.STAR, 2.5)
+line = emission_material("Line", palette.CYAN, 1.8)
+label_mat = emission_material("Label", palette.WHITE, 0.95)
+underline = emission_material("Underline", palette.MAGENTA, 1.4)
+star = emission_material("Star", palette.STAR, 0.45)
 
 # --- beat 1 example: a device outline draws itself while the hook is spoken
 device = create_polyline("Device", [rounded_rect_points(3.0, 2.0, 0.2)], line, 0.03)

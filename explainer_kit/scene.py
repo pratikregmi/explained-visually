@@ -37,7 +37,11 @@ def _strips(sequence_editor):
     return sequence_editor.strips if hasattr(sequence_editor, "strips") else sequence_editor.sequences
 
 
-def configure_render(scene, fps, end_frame, resolution=(1920, 1080), samples=32, motion_blur=True):
+def configure_render(scene, fps, end_frame, resolution=(1920, 1080), samples=64, motion_blur=True,
+                     shutter=0.25, view="Standard", filter_size=1.15):
+    """Eevee at full resolution. ``view`` "Standard" keeps the palette's exact colours (crisp, flat
+    neon); "AgX" is softer and washes bright colours toward white. A smaller ``filter_size``
+    gives sharper edges and text."""
     scene.frame_start, scene.frame_end = 1, end_frame
     scene.render.fps = fps
     scene.render.resolution_x, scene.render.resolution_y = resolution
@@ -52,16 +56,17 @@ def configure_render(scene, fps, end_frame, resolution=(1920, 1080), samples=32,
         scene.eevee.taa_render_samples = samples
     except AttributeError:
         pass
+    scene.render.filter_size = filter_size
     if motion_blur:                             # soft streaks on fast moves = cinematic
         for owner in (scene.render, scene.eevee):
             if hasattr(owner, "use_motion_blur"):
                 owner.use_motion_blur = True
             if hasattr(owner, "motion_blur_shutter"):
-                owner.motion_blur_shutter = 0.3
-    _configure_color(scene)
+                owner.motion_blur_shutter = shutter
+    _configure_color(scene, view)
 
 
-def _configure_color(scene):
+def _configure_color(scene, view="Standard"):
     world = scene.world or bpy.data.worlds.new("World")
     scene.world = world
     world.use_nodes = True
@@ -69,11 +74,15 @@ def _configure_color(scene):
     background.inputs[0].default_value = palette.BACKGROUND
     background.inputs[1].default_value = 1.0
     transforms = [i.identifier for i in scene.view_settings.bl_rna.properties["view_transform"].enum_items]
-    scene.view_settings.view_transform = "AgX" if "AgX" in transforms else "Filmic"
-    try:
-        scene.view_settings.look = "AgX - Punchy"
-    except TypeError:
-        pass
+    if view == "AgX":
+        scene.view_settings.view_transform = "AgX" if "AgX" in transforms else "Filmic"
+        try:
+            scene.view_settings.look = "AgX - Punchy"
+        except TypeError:
+            pass
+    else:
+        scene.view_settings.view_transform = view
+        scene.view_settings.look = "None"
 
 
 def configure_video_output(scene, output_path, with_audio=True):
@@ -88,7 +97,9 @@ def configure_video_output(scene, output_path, with_audio=True):
         ffmpeg = scene.render.ffmpeg
         ffmpeg.format = "MPEG4"
         ffmpeg.codec = "H264"
-        ffmpeg.constant_rate_factor = "HIGH"
+        ffmpeg.constant_rate_factor = "PERC_LOSSLESS"     # crisp text and thin lines
+        ffmpeg.ffmpeg_preset = "BEST"
+        ffmpeg.gopsize = 15
         if with_audio:
             ffmpeg.audio_codec = "AAC"
             ffmpeg.audio_bitrate = 192
@@ -98,8 +109,12 @@ def configure_video_output(scene, output_path, with_audio=True):
         scene.render.image_settings.file_format = "PNG"
 
 
-def add_glow(scene, strength=0.45, size=0.5):
-    """Bloom through the compositor (Blender 5.x node groups or 4.x node tree)."""
+def add_glow(scene, strength=0.45, size=0.5, threshold=1.0):
+    """Bloom through the compositor (Blender 5.x node groups or 4.x node tree).
+
+    Only pixels brighter than ``threshold`` glow: keep panels and text at emission
+    strength <= 1 for a clean look and push lines/accents above it for a halo.
+    """
     try:
         if hasattr(scene, "compositing_node_group"):            # Blender 5.x
             tree = bpy.data.node_groups.new("Glow", "CompositorNodeTree")
@@ -122,7 +137,8 @@ def add_glow(scene, strength=0.45, size=0.5):
                 setattr(glare, attr, value)
             except (AttributeError, TypeError):
                 pass
-        for name, value in (("Type", "Bloom"), ("Strength", strength), ("Size", size)):
+        for name, value in (("Type", "Bloom"), ("Quality", "High"), ("Threshold", threshold),
+                            ("Strength", strength), ("Size", size)):
             if name in glare.inputs:
                 try:
                     glare.inputs[name].default_value = value
@@ -151,14 +167,14 @@ def add_beat_markers(scene, timeline, extra=()):
         scene.timeline_markers.new(name, frame=frame)
 
 
-def add_starfield(end_frame, material, count=40, seed=7):
+def add_starfield(end_frame, material, count=40, seed=7, radius=(0.03, 0.07)):
     """Faint stars that rotate 90 degrees over the video: identical at both ends, so it loops."""
     rng = random.Random(seed)
     sky = create_empty("StarField")
     base = []
     for _ in range(count):
         direction = Vector((rng.uniform(-1, 1), rng.uniform(0.2, 1), rng.uniform(-0.6, 0.6))).normalized()
-        base.append((direction * rng.uniform(20, 32), rng.uniform(0.03, 0.07)))
+        base.append((direction * rng.uniform(20, 32), rng.uniform(*radius)))
     for quarter in range(4):
         angle = quarter * math.pi / 2
         for i, (p, radius) in enumerate(base):

@@ -17,7 +17,8 @@ STORY (beats from script.md)
      its bright stripe lines up with the edge: "edge found!".
   6  Inside the phone's AI chip: feature map -> corners/curves -> eye/nose -> face.
   7  The filter's numbers flicker as training images stream past (easter egg).
-  8  Back to the phone: the face is found again; title card; collapse to black.
+  8  Back to the phone: the face is found again; title card with a light sweep and a
+     subscribe line; everything collapses into one point of light, then black.
 
 EASTER EGG: 4 frames in beat 7, a pixel-art cat whose feature map reads "HI".
 """
@@ -75,39 +76,46 @@ video = tl.config.get("video", {})
 scene = reset_scene()
 configure_render(scene, tl.fps, END, (video.get("width", 1920), video.get("height", 1080)))
 configure_video_output(scene, str(REPO_ROOT / "renders" / EPISODE_DIR.name / f"{EPISODE_DIR.name}_"))
-add_glow(scene, strength=0.45, size=0.5)
+add_glow(scene, strength=0.3, size=0.35, threshold=1.0)
 add_voiceover(scene, tl.audio_path)
 
 
 class M:
-    """Materials used in this episode."""
-    line = emission_material("Line", palette.CYAN, 7)
-    line_dim = emission_material("LineDim", palette.CYAN, 3)
-    edge = emission_material("Edge", palette.WHITE, 10, brightness_from_object_color=True)
-    pixel_dark = emission_material("PixelDark", palette.NAVY, 1.0)
-    pixel_bright = emission_material("PixelBright", palette.CYAN, 1.3)
+    """Materials used in this episode.
+
+    Clean look (Standard view transform, bloom threshold 1.0): panels, cells and text stay at
+    strength <= 1 so they keep their exact colour and stay sharp; only lines, accents and the
+    edge go above 1, so only they get a soft halo.
+    """
+    line = emission_material("Line", palette.CYAN, 1.8)
+    line_dim = emission_material("LineDim", palette.CYAN, 0.75)
+    edge = emission_material("Edge", palette.WHITE, 2.5, brightness_from_object_color=True)
+    pixel_dark = emission_material("PixelDark", palette.NAVY, 1.5)
+    pixel_bright = emission_material("PixelBright", palette.CYAN, 0.85)
     screen = emission_material("Screen", (0.01, 0.02, 0.05, 1), 1.0)
-    text_white = emission_material("TextWhite", palette.WHITE, 3)
+    text_white = emission_material("TextWhite", palette.WHITE, 0.95)
     text_ink = emission_material("TextInk", palette.INK, 1)
-    filter_frame = emission_material("FilterFrame", palette.MAGENTA, 5)
-    weight_neg = emission_material("WeightNeg", palette.MAGENTA, 4)
-    weight_zero = emission_material("WeightZero", palette.SOFT_GREY, 2.5)
-    weight_pos = emission_material("WeightPos", palette.CYAN, 4)
-    tint_neg = emission_material("TintNeg", palette.MAGENTA, 0.35)
-    tint_pos = emission_material("TintPos", palette.CYAN, 0.35)
-    accent = emission_material("Accent", palette.MAGENTA, 6)
-    accent_text = emission_material("AccentText", palette.MAGENTA, 4)
-    caption = emission_material("Caption", palette.SOFT_GREY, 2.5)
-    sum_text = emission_material("SumText", palette.WHITE, 6)
-    label = emission_material("Label", palette.WHITE, 3)
-    underline = emission_material("Underline", palette.MAGENTA, 8)
-    hardware = emission_material("Hardware", palette.STEEL, 2.5)
-    pulse_dot = emission_material("PulseDot", palette.MAGENTA, 40)
-    title = emission_material("Title", palette.WHITE, 6)
-    tagline = emission_material("Tagline", palette.CYAN, 5)
-    star = emission_material("Star", palette.STAR, 2.5)
-    thumb = emission_material("Thumb", (0.85, 0.92, 1, 1), 2)
-    egg = emission_material("Egg", palette.MAGENTA, 3)
+    filter_frame = emission_material("FilterFrame", palette.MAGENTA, 1.5)
+    weight_neg = emission_material("WeightNeg", palette.MAGENTA, 1.0)
+    weight_zero = emission_material("WeightZero", palette.SOFT_GREY, 1.0)
+    weight_pos = emission_material("WeightPos", palette.CYAN, 1.0)
+    tint_neg = emission_material("TintNeg", palette.MAGENTA, 0.16)
+    tint_pos = emission_material("TintPos", palette.CYAN, 0.16)
+    accent = emission_material("Accent", palette.MAGENTA, 1.6)
+    accent_text = emission_material("AccentText", palette.MAGENTA, 1.0)
+    caption = emission_material("Caption", palette.SOFT_GREY, 0.9)
+    sum_text = emission_material("SumText", palette.WHITE, 1.2)
+    label = emission_material("Label", palette.WHITE, 0.95)
+    underline = emission_material("Underline", palette.MAGENTA, 1.4)
+    hardware = emission_material("Hardware", palette.STEEL, 0.9)
+    pulse_dot = emission_material("PulseDot", palette.MAGENTA, 6)
+    title = emission_material("Title", palette.WHITE, 1.0)
+    tagline = emission_material("Tagline", palette.CYAN, 1.0)
+    end_line = emission_material("EndLine", palette.CYAN, 2.2)
+    end_dot = emission_material("EndDot", palette.WHITE, 8)
+    star = emission_material("Star", palette.STAR, 0.45)
+    thumb = emission_material("Thumb", (0.85, 0.92, 1, 1), 0.8)
+    egg = emission_material("Egg", palette.MAGENTA, 1.0)
 
 
 WEIGHT_MATERIAL = {-1: M.weight_neg, 0: M.weight_zero, 1: M.weight_pos}
@@ -199,7 +207,7 @@ input_grid = create_empty("InputImage", INPUT_CENTER)
 phone, face_box, face_tag = build_phone()
 face = create_polyline("Face", FACE_STROKES, M.line, 0.035, location=tuple(INPUT_CENTER))
 
-t_spots, t_spoiler, t_finding = tl.word(1, "spots"), tl.word(1, "Spoiler"), tl.word(1, "finding")
+t_spots, t_spoiler, t_finding = tl.word(1, "spot"), tl.word(1, "secret"), tl.word(1, "edges")
 pop_in(phone, F(0.1), 1.0, duration=12)
 keyframe(phone, "rotation_euler", 1, (0, 0, math.radians(-24)))       # 3D turn toward camera
 keyframe(phone, "rotation_euler", F(2.4), (0, 0, 0))
@@ -227,7 +235,7 @@ keyframe(edge_line, "scale", F(t_finding + 0.55), (0.055, 1, 3.6))
 # Beat 2: an image is a grid of numbers
 # =============================================================================
 pixel_numbers = {}
-t_dark, t_bright = tl.word(2, "Dark pixels"), tl.word(2, "bright pixels")
+t_dark, t_bright = tl.word(2, "Dark pixels"), tl.word(2, "Bright pixels")
 for r in range(6):
     for c in range(6):
         x, z = input_cell_xz(r, c)
@@ -304,7 +312,7 @@ def fill_map_cell(r, c, t):
 fill_map_cell(0, 0, tl.start(4) + 0.45)                 # first stop: flat area -> 0
 slide_filter(0, 1, tl.start(4) + 1.0, 0.35)             # next stop straddles the edge
 
-t_multiply, t_add, t_one = tl.word(4, "multiplies"), tl.word(4, "adds"), tl.word(4, "one number")
+t_multiply, t_add, t_one = tl.word(4, "multiply"), tl.word(4, "add them"), tl.word(4, "One number")
 SUM_POSITION = Vector((0.2, -0.05, 1.3))
 for i in range(3):
     for j in range(3):
@@ -339,11 +347,11 @@ fill_map_cell(0, 1, t_fly_to)
 # Beat 5: the feature map fills in, cell by cell
 # =============================================================================
 stops = [(0, 2, tl.start(5) + 0.15, 0.3),
-         (0, 3, tl.word(5, "sum is zero"), 0.35),
+         (0, 3, tl.word(5, "give zero"), 0.35),
          (1, 0, tl.word(5, "where dark") - 0.25, 0.4),
          (1, 1, tl.word(5, "jumps"), 0.35)]
 remaining = [(r, c) for r in range(4) for c in range(4)][6:]
-t_a, t_b = tl.word(5, "Cell by cell") + 0.1, tl.word(5, "exactly") + 0.25
+t_a, t_b = tl.word(5, "Slide it") + 0.1, tl.word(5, "right where") + 0.25
 for k, (r, c) in enumerate(remaining):
     stops.append((r, c, t_a + (t_b - t_a) * k / (len(remaining) - 1), 0.18))
 for r, c, t, travel in stops:
@@ -380,7 +388,7 @@ for side in (-1, 1):                                        # contact pins along
         pin = create_rect(f"Chip_Pin_{side}_{k}", 0.12, 0.22, M.hardware, (x, 0, side * 1.61), chip)
         pop_in(pin, F(t6 + 0.3) + k, (0.12, 1, 0.22), duration=6)
         chip_parts.append(pin)
-chip_tag = create_text("Chip_Tag", "phone's AI chip", (-6.0, -0.02, -1.36), 0.2, M.caption, chip,
+chip_tag = create_text("Chip_Tag", "phone's AI chip", (-5.2, -0.02, -1.36), 0.2, M.caption, chip,
                        align_x="LEFT", align_y="BOTTOM_BASELINE")
 pop_in(chip_tag, F(t6 + 0.8), 1.0, duration=8)
 chip_parts.append(chip_tag)
@@ -392,7 +400,7 @@ LAYER_ICONS = [
      ellipse_points(0, 0.4, 0.1, 0.1, 16), [(0.05, 0.0), (-0.18, -0.55), (0.15, -0.6)]],
     [[(x * 0.55, z * 0.55) for x, z in stroke] for stroke in FACE_STROKES],                 # face
 ]
-layer_times = [t6 + 0.45, tl.word(6, "corners"), tl.word(6, "eyes"), tl.word(6, "faces")]
+layer_times = [t6 + 0.45, tl.word(6, "corners"), tl.word(6, "eyes"), tl.word(6, "Faces")]
 layer_parts = []
 for p, (px, t_layer) in enumerate(zip(PANEL_X, layer_times)):
     panel = create_empty(f"Layer_{p}", (px, 0.02, 0))
@@ -516,15 +524,15 @@ pop_in(phone, F(t8 + 0.1), 1.0, duration=12)
 pop_in(face, F(t8 + 0.1), 0.5, duration=12)
 keyframe(face.data, "bevel_factor_end", F(t8) - 2, 1.0)
 keyframe(face.data, "bevel_factor_end", F(t8) - 1, 0.0)
-trace_stroke(face, F(t8 + 0.2), F(tl.word(8, "recognizes")))
+trace_stroke(face, F(t8 + 0.2), F(tl.word(8, "finds")))
 keyframe(face_box.data, "bevel_factor_end", F(t8) - 2, 1.0)
 keyframe(face_box.data, "bevel_factor_end", F(t8) - 1, 0.0)
 keyframe(face_tag, "scale", F(t8) - 1, (0, 0, 0))
-lock_on(face_box, face_tag, F(tl.word(8, "recognizes", at_end=True)))
+lock_on(face_box, face_tag, F(tl.word(8, "finds", at_end=True)))
 pulse(face, F(tl.word(8, "change")), 1.1, 14)
 
 t_title = tl.word(8, "AI/ML")
-TITLE_TOP, PHONE_TITLE_SCALE = (0, 0, 0.95), 0.62
+TITLE_TOP, PHONE_TITLE_SCALE = (0, 0, 0.78), 0.55
 move_to(phone, "location", F(t_title - 0.3), F(t_title + 0.4), TITLE_TOP)
 move_to(phone, "scale", F(t_title - 0.3), F(t_title + 0.4), (PHONE_TITLE_SCALE,) * 3)
 move_to(face, "location", F(t_title - 0.3), F(t_title + 0.4), TITLE_TOP)
@@ -534,7 +542,7 @@ TITLE_BASELINE, TITLE_SIZE = -1.55, 0.8
 letters, cursor = [], 0.0
 for ch in "AI/ML Explainer":
     if ch == " ":
-        cursor += TITLE_SIZE * 0.45
+        cursor += TITLE_SIZE * 0.28
         continue
     letter = create_text(f"Title_{len(letters)}", ch, (0, 0, TITLE_BASELINE), TITLE_SIZE, M.title,
                          align_y="BOTTOM_BASELINE")
@@ -550,19 +558,49 @@ for i, letter in enumerate(letters):
     keyframe(letter, "location", frame - 1, (final[0], final[1], final[2] - 0.5))
     keyframe(letter, "location", frame + 9, final)
     pop_in(letter, frame, 1.0, duration=9)
-tagline = create_text("Tagline", "AI, explained visually", (0, 0, TITLE_BASELINE - 0.62), 0.28, M.tagline)
+tagline = create_text("Tagline", "AI, explained visually", (0, 0, TITLE_BASELINE - 0.68), 0.28, M.tagline)
 pop_in(tagline, F(t_title + 0.9), 1.0, duration=12)
 
-COLLAPSE = F(59.25)                                      # last frame is black like frame 1: loops
-for i, obj in enumerate(letters + [tagline]):
+# a thin line of light sweeps out from the centre under the title
+END_LINE_Z, END_LINE_W = TITLE_BASELINE - 0.22, cursor + 0.3
+end_line = create_rect("EndLine", 1, 0.022, M.end_line, (0, 0, END_LINE_Z))
+keyframe(end_line, "scale", 1, (0, 1, 0))
+keyframe(end_line, "scale", F(t_title + 0.5), (0, 1, 0))
+keyframe(end_line, "scale", F(t_title + 0.5) + 1, (0.01, 1, 0.022))
+move_to(end_line, "scale", F(t_title + 0.5) + 1, F(t_title + 1.2), (END_LINE_W, 1, 0.022))
+glint = create_sphere("EndLine_Glint", 0.05, M.end_dot, (-END_LINE_W / 2, -0.02, END_LINE_Z))
+keyframe(glint, "scale", 1, (0, 0, 0))                    # a glint runs along the line once
+keyframe(glint, "scale", F(t_title + 1.3), (0, 0, 0))
+keyframe(glint, "scale", F(t_title + 1.3) + 1, (1, 1, 1))
+with interpolation("LINEAR"):
+    keyframe(glint, "location", F(t_title + 1.3), (-END_LINE_W / 2, -0.02, END_LINE_Z))
+    keyframe(glint, "location", F(t_title + 2.1), (END_LINE_W / 2, -0.02, END_LINE_Z))
+keyframe(glint, "scale", F(t_title + 2.1), (1, 1, 1))
+keyframe(glint, "scale", F(t_title + 2.1) + 1, (0, 0, 0))
+
+subscribe = create_text("Subscribe", "Subscribe for more 60-second explainers", (0, 0, TITLE_BASELINE - 1.2),
+                        0.2, M.caption)
+pop_in(subscribe, F(t_title + 1.5), 1.0, duration=12)
+
+# collapse: everything is pulled into one point of light, which flares and fades to black
+COLLAPSE, POINT = F(59.0), (0, -0.05, -0.55)            # last frame is black like frame 1: loops
+for i, obj in enumerate(letters + [tagline, subscribe]):
     frame = COLLAPSE + i % 5
     keyframe(obj, "location", frame, tuple(obj.location))
     keyframe(obj, "scale", frame, tuple(obj.scale))
-    keyframe(obj, "location", END - 4, (0, 0, -0.6))
-    keyframe(obj, "scale", END - 4, (0, 0, 0))
+    keyframe(obj, "location", END - 8, POINT)
+    keyframe(obj, "scale", END - 8, (0, 0, 0))
+move_to(end_line, "scale", COLLAPSE, END - 10, (0, 1, 0.022))
 for obj, size in ((phone, PHONE_TITLE_SCALE), (face, PHONE_TITLE_SCALE / 2)):
     keyframe(obj, "scale", COLLAPSE, (size, size, size))   # explicit: measure() above re-evaluated obj.scale
-    keyframe(obj, "scale", END - 4, (0, 0, 0))
+    keyframe(obj, "location", COLLAPSE, TITLE_TOP)
+    keyframe(obj, "scale", END - 8, (0, 0, 0))
+    keyframe(obj, "location", END - 8, POINT)
+end_point = create_sphere("EndPoint", 0.06, M.end_dot, POINT)
+keyframe(end_point, "scale", 1, (0, 0, 0))
+keyframe(end_point, "scale", END - 11, (0, 0, 0))
+keyframe(end_point, "scale", END - 7, (1.6, 1.6, 1.6))
+keyframe(end_point, "scale", END - 1, (0, 0, 0))
 
 # =============================================================================
 # Camera, labels, stars, markers
@@ -584,15 +622,15 @@ SHOTS = [  # (seconds, look_at, distance, orbit (x, z), leave room for a label)
     (tl.end(5),             MID,              12.2, (0.6, 0.0), True),
     (t6 + 1.0,              (-2.8, 0, 0),     12.5, (0.6, 0.3), True),     # inside the chip, layer 1-2
     (tl.word(6, "eyes"),    (0, 0, 0),        14.5, (0.0, 0.2), True),
-    (tl.word(6, "faces") + 0.3, (0, 0, 0),    19.0, (0.0, 0.0), True),     # the whole chip
+    (tl.word(6, "Faces") + 0.3, (0, 0, 0),    19.0, (0.0, 0.0), True),     # the whole chip
     (tl.end(6),             (0, 0, 0),        18.4, (0.0, 0.0), True),
     (t7 + 0.3,              (0, 0, -0.6),     13.0, (0.0, 0.2), True),
     (tl.end(7),             (0, 0, -0.6),     12.6, (0.4, 0.0), True),
     (t8 + 0.4,              (0, 0, 0.3),      11.0, (0.8, 0.3), False),    # the phone again
     (t_title - 0.3,         (0, 0, 0.3),      11.2, (0.3, 0.1), False),
-    (t_title + 0.6,         (0, 0, -0.2),     12.6, (0.0, 0.0), False),    # title card
-    (59.3,                  (0, 0, -0.2),     12.0, (0.0, 0.0), False),
-    (tl.seconds,            (0, 0, -0.2),     11.9, (0.0, 0.0), False),
+    (t_title + 0.6,         (0, 0, -0.55),    13.3, (0.0, 0.0), False),    # title card, slow push-in
+    (59.0,                  (0, 0, -0.55),    12.8, (0.0, 0.0), False),
+    (tl.seconds,            (0, 0, -0.55),    11.6, (0.0, 0.0), False),
 ]
 for seconds, look_at, distance, orbit, label_space in SHOTS:
     rig.shot(min(F(seconds), END), look_at, distance, orbit, label_space)
@@ -611,7 +649,7 @@ LABELS = [  # (text, seconds in, seconds out)
 for text, t_in, t_out in LABELS:
     rig.label(text, F(t_in), F(t_out), M.label, M.underline)
 
-add_starfield(END, M.star, count=40)
+add_starfield(END, M.star, count=26, radius=(0.025, 0.05))
 add_beat_markers(scene, tl, extra=[("easter egg", EGG_FRAME)])
 scene.frame_set(1)
 print(f"Episode 01 built: {END} frames, beats at {[F(b.start) for b in tl.beats.values()]}, "

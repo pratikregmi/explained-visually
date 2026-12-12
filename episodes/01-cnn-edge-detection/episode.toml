@@ -9,9 +9,9 @@ height = 1080
 [voice]
 engine = "kokoro"
 voice = "af_heart"
-speed = 1.0
+speed = 0.95
 lead_in = 0.3
-target_total = 59.0
+target_total = 58.0
 
 [voice.pronunciations]
 "AI/ML Explainer" = "A.I. M.L. Explainer."
