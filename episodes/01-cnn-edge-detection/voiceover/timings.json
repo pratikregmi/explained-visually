@@ -1,0 +1,102 @@
+{
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 1.0,
+  "sample_rate": 48000,
+  "audio": "voiceover.wav",
+  "total_duration": 58.998,
+  "gap": 0.826,
+  "lead_in": 0.3,
+  "words": 154,
+  "words_per_minute": 176.3,
+  "beats": [
+    {
+      "beat": 1,
+      "title": "Hook",
+      "target_start": 0,
+      "text": "Ever wondered how your phone spots your face? Spoiler: it starts by finding edges.",
+      "file": "beats/beat01.wav",
+      "duration": 4.836,
+      "phonemes": "\u02c8\u025bv\u0259\u0279 w\u02c8\u028cnd\u0259\u0279d h\u02ccW j\u028a\u0279 f\u02c8On sp\u02c8\u0251ts j\u028a\u0279 f\u02c8As? sp\u02c8Yl\u0259\u0279: \u026at st\u02c8\u0251\u0279ts bI f\u02c8Ind\u026a\u014b \u02c8\u025b\u02a4\u1d7bz.",
+      "start": 0.3,
+      "end": 5.136
+    },
+    {
+      "beat": 2,
+      "title": "The image is numbers",
+      "target_start": 5,
+      "text": "To a computer, a picture is just a grid of numbers. Dark pixels are zero, bright pixels are one.",
+      "file": "beats/beat02.wav",
+      "duration": 6.13,
+      "phonemes": "t\u0259 \u0250 k\u0259mpj\u02c8uT\u0259\u0279, \u0250 p\u02c8\u026ak\u02a7\u0259\u0279 \u026az \u02a4\u02c8\u028cst \u0250 \u0261\u0279\u02c8\u026ad \u028cv n\u02c8\u028cmb\u0259\u0279z. d\u02c8\u0251\u0279k p\u02c8\u026aks\u1d4alz \u0251\u0279 z\u02c8\u026a\u0279O, b\u0279\u02c8It p\u02c8\u026aks\u1d4alz \u0251\u0279 w\u02c8\u028cn.",
+      "start": 5.962,
+      "end": 12.092
+    },
+    {
+      "beat": 3,
+      "title": "The filter",
+      "target_start": 12,
+      "text": "Now we slide a tiny three-by-three filter across it. This one is a vertical edge detector: minus one on the left, plus one on the right.",
+      "file": "beats/beat03.wav",
+      "duration": 8.251,
+      "phonemes": "n\u02c8W wi sl\u02c8Id \u0250 t\u02c8Ini \u03b8\u0279\u02c8ibI\u03b8\u0279\u02c8i f\u02c8\u026alt\u0259\u0279 \u0259k\u0279\u02c8\u0254s \u026at. \u00f0\u02cc\u026as w\u02c8\u028cn \u026az \u0250 v\u02c8\u025c\u0279T\u0259k\u1d4al \u02c8\u025b\u02a4 d\u0259t\u02c8\u025bkt\u0259\u0279: m\u02c8In\u0259s w\u02c8\u028cn \u02cc\u0254n \u00f0\u0259 l\u02c8\u025bft, pl\u02c8\u028cs w\u02c8\u028cn \u02cc\u0254n \u00f0\u0259 \u0279\u02c8It.",
+      "start": 12.918,
+      "end": 21.169
+    },
+    {
+      "beat": 4,
+      "title": "Multiply and sum",
+      "target_start": 22,
+      "text": "At every stop, it multiplies each pixel by its weight, then adds them all up into one number.",
+      "file": "beats/beat04.wav",
+      "duration": 5.367,
+      "phonemes": "\u02cc\u00e6t \u02c8\u025bv\u0259\u0279i st\u02c8\u0251p, \u026at m\u02c8\u028clt\u0259pl\u02ccIz \u02c8i\u02a7 p\u02c8\u026aks\u1d4al bI \u026ats w\u02c8At, \u00f0\u02c8\u025bn \u02c8\u00e6dz \u00f0\u02cc\u025bm \u02c8\u0254l \u02cc\u028cp \u02c8\u026antu w\u02c8\u028cn n\u02c8\u028cmb\u0259\u0279.",
+      "start": 21.995,
+      "end": 27.362
+    },
+    {
+      "beat": 5,
+      "title": "Feature map lights up",
+      "target_start": 30,
+      "text": "On flat areas? The sum is zero. But where dark meets bright, it jumps! Cell by cell, the feature map lights up exactly where the edge is.",
+      "file": "beats/beat05.wav",
+      "duration": 8.229,
+      "phonemes": "\u02cc\u0254n fl\u02c8\u00e6t \u02c8\u025b\u0279i\u0259z? \u00f0\u0259 s\u02c8\u028cm \u026az z\u02c8\u026a\u0279O. b\u02cc\u028ct w\u02cc\u025b\u0279 d\u02c8\u0251\u0279k m\u02c8its b\u0279\u02c8It, \u026at \u02a4\u02c8\u028cmps! s\u02c8\u025bl bI s\u02c8\u025bl, \u00f0\u0259 f\u02c8i\u02a7\u0259\u0279 m\u02c8\u00e6p l\u02c8Its \u02cc\u028cp \u026a\u0261z\u02c8\u00e6ktli w\u02cc\u025b\u0279 \u00f0i \u02c8\u025b\u02a4 \u026az.",
+      "start": 28.189,
+      "end": 36.418
+    },
+    {
+      "beat": 6,
+      "title": "Stacking layers",
+      "target_start": 40,
+      "text": "Now stack layers. Edges team up into corners and curves. Curves into eyes and noses. And those? Into faces.",
+      "file": "beats/beat06.wav",
+      "duration": 7.375,
+      "phonemes": "n\u02c8W st\u02c8\u00e6k l\u02c8A\u0259\u0279z. \u02c8\u025b\u02a4\u1d7bz t\u02c8im \u02cc\u028cp \u02c8\u026antu k\u02c8\u0254\u0279n\u0259\u0279z \u00e6nd k\u02c8\u025c\u0279vz. k\u02c8\u025c\u0279vz \u02c8\u026antu \u02c8Iz \u00e6nd n\u02c8Oz\u1d7bz. \u02cc\u00e6nd \u00f0\u02c8Oz? \u02c8\u026antu f\u02c8As\u1d7bz.",
+      "start": 37.244,
+      "end": 44.619
+    },
+    {
+      "beat": 7,
+      "title": "Learned, not programmed",
+      "target_start": 49,
+      "text": "And here's the wild part: nobody programs these filters. The network learns them, from examples.",
+      "file": "beats/beat07.wav",
+      "duration": 5.706,
+      "phonemes": "\u02cc\u00e6nd h\u02c8\u026a\u0279z \u00f0\u0259 w\u02c8Ild p\u02c8\u0251\u0279t: n\u02c8Ob\u02cc\u0251di p\u0279\u02c8O\u0261\u0279\u02cc\u00e6mz \u00f0iz f\u02c8\u026alt\u0259\u0279z. \u00f0\u0259 n\u02c8\u025btw\u02cc\u025c\u0279k l\u02c8\u025c\u0279nz \u00f0\u02cc\u025bm, f\u0279\u028cm \u026a\u0261z\u02c8\u00e6mp\u0259lz.",
+      "start": 45.445,
+      "end": 51.151
+    },
+    {
+      "beat": 8,
+      "title": "Close",
+      "target_start": 54,
+      "text": "So every face it recognizes starts with one simple question: where do things change? AI/ML Explainer.",
+      "file": "beats/beat08.wav",
+      "duration": 6.523,
+      "phonemes": "s\u02ccO \u02c8\u025bv\u0259\u0279i f\u02c8As \u026at \u0279\u02c8\u025bk\u0259\u0261n\u02ccIz\u1d7bz st\u02c8\u0251\u0279ts w\u026a\u00f0 w\u02c8\u028cn s\u02c8\u026amp\u0259l kw\u02c8\u025bs\u02a7\u1d4an: w\u02cc\u025b\u0279 d\u02c8u \u03b8\u02c8\u026a\u014bz \u02a7\u02c8An\u02a4? \u02ccA\u02c8I \u02cc\u025bm\u02c8\u025bl \u026akspl\u02c8An\u0259\u0279..",
+      "start": 51.977,
+      "end": 58.5
+    }
+  ]
+}

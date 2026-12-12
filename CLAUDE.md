@@ -1,0 +1,43 @@
+# Explained Visually (YouTube animation project)
+
+Repo for the **AI/ML Explainer** channel (tagline "AI, explained visually"). Portfolio repo name:
+`explained-visually`. The user makes git commits themselves: don't commit.
+
+- Style: dark navy background, neon cyan (#1ABFFF) and magenta (#FF40D9) emission, glow, smooth easing.
+  See docs/style-guide.md.
+- Direction: cinematic and descriptive. Show the **real system** (device → part inside → mechanism →
+  back to the device). Visuals should explain more than the voice-over does, in simple language.
+- Narration: conversational and punchy, like talking to a friend. Voice: Kokoro `af_heart` (local neural TTS).
+- Use the Blender MCP tools to build and preview scenes live in the open Blender when that server is connected.
+- 1920x1080, 30 fps, Eevee, H.264 + AAC MP4. Keep scripts compatible with Blender 4.2+ and 5.x.
+- Every video: strong ending or seamless loop, one hidden easter egg (3-5 frames), timeline markers on beats.
+
+## Layout and commands
+- `explainer_kit/` Blender-side toolkit (bpy), `explainer_pipeline/` CLI, `episodes/NN-slug/`
+  (episode.toml, script.md, scene.py, voiceover/timings.json), `templates/episode/`, `docs/`.
+- Python env: `.venv` (uv, Python 3.12, `uv pip install -e ".[voice]"`). Run `.venv/bin/explainer ...`:
+  `list | new | voice | stills | render | verify | captions | youtube | publish`.
+- Blender 5.3.1 at /Applications/Blender.app/Contents/MacOS/Blender (not on PATH; the CLI finds it, or use $BLENDER).
+- Renders go to `renders/<slug>/` (git-ignored): `<slug>_0001-1800.mp4`, `.srt`, `youtube.md`, `stills/`.
+
+## Project notes (learned so far)
+- Episodes: 00-channel-intro (60 s looping intro, standalone legacy script), 01-cnn-edge-detection.
+- Workflow: script → `explainer voice` → scene timed from timings.json (`tl.word(n, "phrase")`) →
+  `explainer stills` (look at them!) → `explainer render` in the background → `explainer publish`.
+- Kokoro: speed 1.0 ≈ 175 wpm once silence is trimmed (1.15 gave 191 wpm, too fast). ~150 words fit 59 s.
+  It says "AI/ML" as "A-I, M-L"; pronunciation overrides go in episode.toml `[voice.pronunciations]`.
+- macOS `say` voices sound robotic (no Premium voices installed); kept only as a fallback engine.
+- Keyframe interpolation: the preference `keyframe_new_interpolation_type` is IGNORED in background
+  renders. `explainer_kit.animation.keyframe` sets it per key (Blender 5 slotted-action fcurves via
+  `bpy_extras.anim_utils.action_get_channelbag_for_slot`). Use `with interpolation("CONSTANT")`.
+- `shapes.measure()` (depsgraph update) resets animated props to the current frame's values: don't
+  read `obj.scale`/`obj.location` back for later keys after calling it. Pass explicit values.
+- Blender's default font draws "1" like "I". Use Arial Rounded Bold (palette.MAIN_FONT_FILE); it has
+  no "→", which comes from Arial Bold via per-character `use_bold` (shapes.create_text).
+- Title text is one object per letter, align_y="BOTTOM_BASELINE" for a shared baseline.
+- Run Blender with `--python-exit-code 1` so a script error fails the run (the CLI does).
+- In zsh an unquoted `$VAR` holding "-f 1 -f 2" is NOT split into arguments: list the frames explicitly.
+- Eevee with motion blur (shutter 0.3) renders about 0.3 s/frame: 60 s takes about 9 min. Run in the background.
+- Blender 5.x prints DeprecationWarnings for use_nodes / compositing_node_group; these are harmless.
+- Next up: 15 s vertical Short (1080x1920) from episode 01; then episode 02 ("how a GPU runs a neural
+  network" or another real-device explainer).

@@ -1,0 +1,13 @@
+title = "AI/ML Explainer: channel intro"
+
+[video]
+fps = 30
+seconds = 60
+width = 1920
+height = 1080
+
+[youtube]
+title = "AI/ML Explainer | AI, explained visually"
+description = "60-second looping channel intro: a spark becomes a neural network, an AI core, and the channel title."
+tags = ["AI", "machine learning", "neural network", "Blender animation"]
+hashtags = ["#AI", "#MachineLearning"]

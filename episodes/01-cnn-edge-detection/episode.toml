@@ -1,0 +1,29 @@
+title = "How your phone finds faces: CNN edge detection"
+
+[video]
+fps = 30
+seconds = 60
+width = 1920
+height = 1080
+
+[voice]
+engine = "kokoro"
+voice = "af_heart"
+speed = 1.0
+lead_in = 0.3
+target_total = 59.0
+
+[voice.pronunciations]
+"AI/ML Explainer" = "A.I. M.L. Explainer."
+
+[youtube]
+title = "How Your Phone Finds Faces: CNN Edge Detection in 60 Seconds"
+description = """
+How does your phone spot a face? It starts with edges.
+We follow one photo from the camera into a convolutional neural network (CNN): pixels become numbers, a 3x3 filter slides across them, multiply-and-sum lights up a feature map, and stacked layers turn edges into shapes and faces.
+"""
+category = "Education"
+tags = ["CNN", "convolutional neural network", "edge detection", "computer vision",
+        "face detection", "how AI works", "machine learning explained", "deep learning",
+        "convolution", "feature map", "neural network", "AI explained", "Blender animation"]
+hashtags = ["#AI", "#MachineLearning", "#ComputerVision", "#DeepLearning"]

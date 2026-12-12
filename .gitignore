@@ -1,0 +1,17 @@
+# renders and review stills (large, reproducible)
+renders/
+*.mp4
+*.png
+!docs/**/*.png
+
+# generated audio (reproducible with `explainer voice`); timings.json IS committed
+episodes/*/voiceover/*.wav
+episodes/*/voiceover/beats/
+episodes/*/voiceover/samples/
+
+# Python / tooling
+.venv/
+__pycache__/
+*.egg-info/
+.DS_Store
+*.blend1

@@ -1,0 +1,21 @@
+[project]
+name = "explained-visually"
+version = "0.1.0"
+description = "Blender + Python pipeline for 60-second AI/ML explainer videos: script, neural voice-over, timed neon animation, captions and YouTube metadata."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11,<3.13"          # Kokoro supports up to 3.12
+dependencies = []
+
+[project.optional-dependencies]
+voice = ["kokoro>=0.9", "soundfile>=0.12", "numpy"]
+
+[project.scripts]
+explainer = "explainer_pipeline.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["explainer_pipeline", "explainer_kit"]

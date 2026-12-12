@@ -1,0 +1,26 @@
+title = "{{title}}"
+
+[video]
+fps = 30
+seconds = 60
+width = 1920
+height = 1080
+
+[voice]
+engine = "kokoro"
+voice = "af_heart"
+speed = 1.0
+lead_in = 0.3
+target_total = 59.0
+
+[voice.pronunciations]
+"AI/ML Explainer" = "A.I. M.L. Explainer."
+
+[youtube]
+title = "{{title}}"
+description = """
+One-line hook. Two lines on what the viewer will see inside the system.
+"""
+category = "Education"
+tags = ["AI explained", "how it works", "Blender animation"]
+hashtags = ["#AI", "#HowItWorks"]
