@@ -37,6 +37,19 @@ def build_tags(tags):
     return kept
 
 
+def _shorts_checklist(yt):
+    """Extra steps for a vertical Short (no chapters, no end screen)."""
+    related = yt.get("related_video")
+    return [
+        "- [ ] Upload from the YouTube app or Studio; it becomes a Short (vertical, under 3 min)",
+        "- [ ] Keep #Shorts in the title or description",
+        f"- [ ] Related video: link \"{related}\" (Studio > Shorts > Related video)" if related
+        else "- [ ] Related video: link the full episode",
+        "- [ ] Cover: pick the frame with the big caption (e.g. \"98% = you\")",
+        "- [ ] Also post it as an Instagram Reel / TikTok (same file)",
+    ]
+
+
 def build_metadata(episode, timings):
     yt = episode.config.get("youtube", {})
     title = yt.get("title", episode.title)
@@ -57,6 +70,7 @@ def build_metadata(episode, timings):
         "## Description", "", "```", *description, "```", "",
         "## Tags", "", "```", ", ".join(tags), "```", "",
         "## Checklist", "",
+        *(_shorts_checklist(yt) if episode.video["height"] > episode.video["width"] else []),
         "- [ ] Upload the MP4, paste the title and description",
         "- [ ] Subtitles: upload the .srt (language: English)",
         "- [ ] Thumbnail: a bright frame (feature map or title card) + 3-word hook",

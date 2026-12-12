@@ -46,5 +46,10 @@ Repo for the **AI/ML Explainer** channel (tagline "AI, explained visually"). Por
 - Blender 5.x prints DeprecationWarnings for use_nodes / compositing_node_group; these are harmless.
 - Camera labels sit at about 83% of frame height, well above what LABEL_SPACE reserves: keep content
   top below look_at + ~1.6 units at distance 14, or end the label before something tall appears.
-- Next up: 15 s vertical Shorts (1080x1920) from episodes 01-02; then episode 03 ("how a GPU runs a neural
+- Shorts: own folder `NNs-short-<slug>` (e.g. 02s-short-edges-to-faces), episode.toml with 1080x1920 / 15 s,
+  ~37 words at Kokoro speed 0.88. Loop: last frame == frame 1. Keep content out of the top ~12%, bottom
+  ~20% and right ~12% (Shorts UI). CameraRig.label / visible_height assume landscape: don't use them in
+  portrait (sensor fit AUTO puts the 36 mm sensor on the height: visible height = 0.72 × distance).
+  `[youtube] related_video` adds the Shorts checklist in youtube.md.
+- Next up: a Short from episode 01; then episode 03 ("how a GPU runs a neural
   network" or another real-device explainer).

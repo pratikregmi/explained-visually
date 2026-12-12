@@ -1,0 +1,32 @@
+title = "Short: How your phone knows it's you (from Part 2)"
+
+[video]
+fps = 30
+seconds = 15
+width = 1080
+height = 1920
+
+[voice]
+engine = "kokoro"
+voice = "af_heart"
+speed = 0.88
+lead_in = 0.25
+tail = 0.3
+target_total = 14.6
+min_gap = 0.3
+max_gap = 0.8
+
+[voice.pronunciations]
+"AI/ML Explainer" = "A.I. M.L. Explainer."
+
+[youtube]
+title = "How Your Phone Knows It's You 🤳 #Shorts"
+description = """
+Edges → shapes → face parts → a 98% face score. That's how a CNN finds your face.
+Full 60-second breakdown: From Edges to Faces (Part 2) on AI/ML Explainer.
+"""
+category = "Education"
+tags = ["shorts", "CNN", "face detection", "how AI works", "computer vision", "neural network",
+        "deep learning", "AI explained", "machine learning", "Blender animation"]
+hashtags = ["#Shorts", "#AI", "#MachineLearning", "#ComputerVision"]
+related_video = "From Edges to Faces: How a CNN Sees You (Part 2) in 60 Seconds"

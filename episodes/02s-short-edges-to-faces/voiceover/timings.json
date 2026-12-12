@@ -1,0 +1,47 @@
+{
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "sample_rate": 48000,
+  "audio": "voiceover.wav",
+  "total_duration": 13.631,
+  "gap": 0.8,
+  "lead_in": 0.25,
+  "words": 35,
+  "words_per_minute": 182.9,
+  "beats": [
+    {
+      "beat": 1,
+      "title": "Hook",
+      "target_start": 0,
+      "text": "How does your phone know it's you?",
+      "file": "beats/beat01.wav",
+      "duration": 1.413,
+      "phonemes": "h\u02ccW d\u02c8\u028cz j\u028a\u0279 f\u02c8On n\u02c8O \u026ats ju?",
+      "start": 0.25,
+      "end": 1.663
+    },
+    {
+      "beat": 2,
+      "title": "Layers",
+      "target_start": 3,
+      "text": "First it finds edges. Then corners and curves. Then eyes, a nose, a mouth.",
+      "file": "beats/beat02.wav",
+      "duration": 5.032,
+      "phonemes": "f\u02c8\u025c\u0279st \u026at f\u02c8Indz \u02c8\u025b\u02a4\u1d7bz. \u00f0\u02c8\u025bn k\u02c8\u0254\u0279n\u0259\u0279z \u00e6nd k\u02c8\u025c\u0279vz. \u00f0\u02c8\u025bn \u02c8Iz, \u0250 n\u02c8Oz, \u0250 m\u02c8W\u03b8.",
+      "start": 2.463,
+      "end": 7.495
+    },
+    {
+      "beat": 3,
+      "title": "Decision",
+      "target_start": 9,
+      "text": "Add up the clues, and boom: face, ninety-eight percent. Full story in Part 2!",
+      "file": "beats/beat03.wav",
+      "duration": 5.036,
+      "phonemes": "\u02c8\u00e6d \u02cc\u028cp \u00f0\u0259 kl\u02c8uz, \u00e6nd b\u02c8um: f\u02c8As, n\u02c8Indi\u02ccAt p\u0259\u0279s\u02c8\u025bnt. f\u02c8\u028al st\u02c8\u0254\u0279i \u026an p\u02c8\u0251\u0279t t\u02c8u!",
+      "start": 8.295,
+      "end": 13.331
+    }
+  ]
+}
