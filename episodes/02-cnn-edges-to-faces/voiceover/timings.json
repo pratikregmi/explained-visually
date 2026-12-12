@@ -1,0 +1,102 @@
+{
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "sample_rate": 48000,
+  "audio": "voiceover.wav",
+  "total_duration": 57.999,
+  "gap": 0.632,
+  "lead_in": 0.3,
+  "words": 145,
+  "words_per_minute": 164.9,
+  "beats": [
+    {
+      "beat": 1,
+      "title": "Hook",
+      "target_start": 0,
+      "text": "Last time, a tiny filter found edges. But edges aren't a face. So how does your phone get from lines to you?",
+      "file": "beats/beat01.wav",
+      "duration": 6.652,
+      "phonemes": "l\u02c8\u00e6st t\u02c8Im, \u0250 t\u02c8Ini f\u02c8\u026alt\u0259\u0279 f\u02c8Wnd \u02c8\u025b\u02a4\u1d7bz. b\u02cc\u028ct \u02c8\u025b\u02a4\u1d7bz \u02cc\u0251\u0279nt \u0250 f\u02c8As. s\u02ccO h\u02ccW d\u02c8\u028cz j\u028a\u0279 f\u02c8On \u0261\u025bt f\u0279\u028cm l\u02c8Inz t\u0259 ju?",
+      "start": 0.3,
+      "end": 6.952
+    },
+    {
+      "beat": 2,
+      "title": "Many filters",
+      "target_start": 7,
+      "text": "First, it uses not one filter, but dozens. Vertical edges, horizontal edges, diagonals. Each one makes its own feature map.",
+      "file": "beats/beat02.wav",
+      "duration": 8.381,
+      "phonemes": "f\u02c8\u025c\u0279st, \u026at j\u02c8uz\u1d7bz n\u02cc\u0251t w\u02c8\u028cn f\u02c8\u026alt\u0259\u0279, b\u02cc\u028ct d\u02c8\u028cz\u1d4anz. v\u02c8\u025c\u0279T\u0259k\u1d4al \u02c8\u025b\u02a4\u1d7bz, h\u02cc\u0254\u0279\u0259z\u02c8\u0251nt\u1d4al \u02c8\u025b\u02a4\u1d7bz, dI\u02c8\u00e6\u0261\u0259n\u1d4alz. \u02c8i\u02a7 w\u02c8\u028cn m\u02ccAks \u026ats \u02c8On f\u02c8i\u02a7\u0259\u0279 m\u02c8\u00e6p.",
+      "start": 7.584,
+      "end": 15.965
+    },
+    {
+      "beat": 3,
+      "title": "ReLU",
+      "target_start": 15,
+      "text": "Then a simple rule cleans things up: any negative number becomes zero. Only the strong signals survive.",
+      "file": "beats/beat03.wav",
+      "duration": 6.324,
+      "phonemes": "\u00f0\u02c8\u025bn \u0250 s\u02c8\u026amp\u0259l \u0279\u02c8ul kl\u02c8inz \u03b8\u02c8\u026a\u014bz \u02cc\u028cp: \u02c8\u025bni n\u02c8\u025b\u0261\u0259T\u026av n\u02c8\u028cmb\u0259\u0279 b\u0259k\u02c8\u028cmz z\u02c8\u026a\u0279O. \u02c8Onli \u00f0\u0259 st\u0279\u02c8\u0254\u014b s\u02c8\u026a\u0261n\u1d4alz s\u0259\u0279v\u02c8Iv.",
+      "start": 16.598,
+      "end": 22.922
+    },
+    {
+      "beat": 4,
+      "title": "Max pooling",
+      "target_start": 23,
+      "text": "Next, shrink it. Take each two-by-two block and keep only the biggest number. Smaller map, same important stuff.",
+      "file": "beats/beat04.wav",
+      "duration": 6.678,
+      "phonemes": "n\u02c8\u025bkst, \u0283\u0279\u02c8\u026a\u014bk \u026at. t\u02c8Ak \u02c8i\u02a7 t\u02c8ubIt\u02c8u bl\u02c8\u0251k \u00e6nd k\u02c8ip \u02c8Onli \u00f0\u0259 b\u02c8\u026a\u0261\u1d7bst n\u02c8\u028cmb\u0259\u0279. sm\u02c8\u0254l\u0259\u0279 m\u02c8\u00e6p, s\u02c8Am \u026amp\u02c8\u0254\u0279t\u1d4ant st\u02c8\u028cf.",
+      "start": 23.554,
+      "end": 30.232
+    },
+    {
+      "beat": 5,
+      "title": "Layer 2: combos",
+      "target_start": 31,
+      "text": "Now repeat. The next layer's filters look at edge maps, not pixels. So they find combos: corners, curves, circles.",
+      "file": "beats/beat05.wav",
+      "duration": 7.372,
+      "phonemes": "n\u02c8W \u0279\u0259p\u02c8it. \u00f0\u0259 n\u02c8\u025bkst l\u02c8A\u0259\u0279z f\u02c8\u026alt\u0259\u0279z l\u02c8\u028ak \u00e6t \u02c8\u025b\u02a4 m\u02c8\u00e6ps, n\u02cc\u0251t p\u02c8\u026aks\u1d4alz. s\u02ccO \u00f0A f\u02c8Ind k\u02c8\u0251mbOz: k\u02c8\u0254\u0279n\u0259\u0279z, k\u02c8\u025c\u0279vz, s\u02c8\u025c\u0279k\u1d4alz.",
+      "start": 30.864,
+      "end": 38.236
+    },
+    {
+      "beat": 6,
+      "title": "Layer 3: parts",
+      "target_start": 39,
+      "text": "Go deeper, and combos of combos appear. Eyes. Noses. A mouth.",
+      "file": "beats/beat06.wav",
+      "duration": 4.15,
+      "phonemes": "\u0261\u02ccO d\u02c8ip\u0259\u0279, \u00e6nd k\u02c8\u0251mbOz \u028cv k\u02c8\u0251mbOz \u0259p\u02c8\u026a\u0279. \u02c8Iz. n\u02c8Oz\u1d7bz. \u0250 m\u02c8W\u03b8.",
+      "start": 38.868,
+      "end": 43.018
+    },
+    {
+      "beat": 7,
+      "title": "The decision",
+      "target_start": 46,
+      "text": "At the end, the network adds up all the clues. Two eyes, a nose, a mouth, in the right spots? Face: ninety-eight percent.",
+      "file": "beats/beat07.wav",
+      "duration": 7.23,
+      "phonemes": "\u02cc\u00e6t \u00f0i \u02c8\u025bnd, \u00f0\u0259 n\u02c8\u025btw\u02cc\u025c\u0279k \u02c8\u00e6dz \u02cc\u028cp \u02c8\u0254l \u00f0\u0259 kl\u02c8uz. t\u02c8u \u02c8Iz, \u0250 n\u02c8Oz, \u0250 m\u02c8W\u03b8, \u026an \u00f0\u0259 \u0279\u02c8It sp\u02c8\u0251ts? f\u02c8As: n\u02c8Indi\u02ccAt p\u0259\u0279s\u02c8\u025bnt.",
+      "start": 43.651,
+      "end": 50.881
+    },
+    {
+      "beat": 8,
+      "title": "Close",
+      "target_start": 54,
+      "text": "So a face is just edges, stacked smartly, layer by layer. This was AI/ML Explainer.",
+      "file": "beats/beat08.wav",
+      "duration": 5.987,
+      "phonemes": "s\u02ccO \u0250 f\u02c8As \u026az \u02a4\u02c8\u028cst \u02c8\u025b\u02a4\u1d7bz, st\u02c8\u00e6kt sm\u02c8\u0251\u0279tli, l\u02c8A\u0259\u0279 bI l\u02c8A\u0259\u0279. \u00f0\u02cc\u026as w\u028cz \u02ccA\u02c8I \u02cc\u025bm\u02c8\u025bl \u026akspl\u02c8An\u0259\u0279..",
+      "start": 51.513,
+      "end": 57.5
+    }
+  ]
+}

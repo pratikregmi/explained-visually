@@ -1,0 +1,30 @@
+title = "From edges to faces: how a CNN sees you (Part 2)"
+
+[video]
+fps = 30
+seconds = 60
+width = 1920
+height = 1080
+
+[voice]
+engine = "kokoro"
+voice = "af_heart"
+speed = 0.95
+lead_in = 0.3
+target_total = 58.0
+
+[voice.pronunciations]
+"AI/ML Explainer" = "A.I. M.L. Explainer."
+
+[youtube]
+title = "From Edges to Faces: How a CNN Sees You (Part 2) in 60 Seconds"
+description = """
+Part 2 of how your phone finds faces. Last time a tiny filter found edges; now we follow those edges up through a convolutional neural network (CNN).
+Dozens of filters make feature maps, ReLU keeps the strong signals, max pooling shrinks the map, and deeper layers combine edges into corners, eyes and finally a face.
+Part 1: How Your Phone Finds Faces: CNN Edge Detection in 60 Seconds
+"""
+category = "Education"
+tags = ["CNN", "convolutional neural network", "max pooling", "ReLU", "feature map",
+        "face detection", "computer vision", "how AI works", "deep learning explained",
+        "machine learning explained", "neural network layers", "AI explained", "Blender animation"]
+hashtags = ["#AI", "#MachineLearning", "#ComputerVision", "#DeepLearning"]

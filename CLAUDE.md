@@ -21,7 +21,8 @@ Repo for the **AI/ML Explainer** channel (tagline "AI, explained visually"). Por
 - Renders go to `renders/<slug>/` (git-ignored): `<slug>_0001-1800.mp4`, `.srt`, `youtube.md`, `stills/`.
 
 ## Project notes (learned so far)
-- Episodes: 00-channel-intro (60 s looping intro, standalone legacy script), 01-cnn-edge-detection.
+- Episodes: 00-channel-intro (60 s looping intro, standalone legacy script), 01-cnn-edge-detection,
+  02-cnn-edges-to-faces (Part 2: filters, ReLU, max pooling, layers → face; reuses 01's phone, face and end card).
 - Workflow: script → `explainer voice` → scene timed from timings.json (`tl.word(n, "phrase")`) →
   `explainer stills` (look at them!) → `explainer render` in the background → `explainer publish`.
 - Kokoro: speed 0.95 ≈ 174 wpm once silence is trimmed (1.15 gave 191 wpm, too fast). Ep 01 uses ~146 simple
@@ -43,5 +44,7 @@ Repo for the **AI/ML Explainer** channel (tagline "AI, explained visually"). Por
   PERC_LOSSLESS. See docs/style-guide.md.
 - Eevee with motion blur (shutter 0.25) renders about 0.3 s/frame: 60 s takes about 9 min. Run in the background.
 - Blender 5.x prints DeprecationWarnings for use_nodes / compositing_node_group; these are harmless.
-- Next up: 15 s vertical Short (1080x1920) from episode 01; then episode 02 ("how a GPU runs a neural
+- Camera labels sit at about 83% of frame height, well above what LABEL_SPACE reserves: keep content
+  top below look_at + ~1.6 units at distance 14, or end the label before something tall appears.
+- Next up: 15 s vertical Shorts (1080x1920) from episodes 01-02; then episode 03 ("how a GPU runs a neural
   network" or another real-device explainer).
