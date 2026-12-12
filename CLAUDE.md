@@ -1,7 +1,13 @@
 # Explained Visually (YouTube animation project)
 
 Repo for the **AI/ML Explainer** channel (tagline "AI, explained visually"). Portfolio repo name:
-`explained-visually`. The user makes git commits themselves: don't commit.
+`explained-visually` (github.com/pratikregmi/explained-visually).
+
+## Git workflow
+- New feature: create a branch first (`git switch main && git pull && git switch -c feature/<short-name>`),
+  make the changes on it, then stop.
+- Never run `git add`, `git commit` or `git push`: the user does those. At the end, list the changed
+  files and give the exact add/commit/push commands with a suggested commit message.
 
 - Style: dark navy background, neon cyan (#1ABFFF) and magenta (#FF40D9) emission, glow, smooth easing.
   See docs/style-guide.md.
