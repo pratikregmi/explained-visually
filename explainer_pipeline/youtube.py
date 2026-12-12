@@ -73,7 +73,7 @@ def build_metadata(episode, timings):
         *(_shorts_checklist(yt) if episode.video["height"] > episode.video["width"] else []),
         "- [ ] Upload the MP4, paste the title and description",
         "- [ ] Subtitles: upload the .srt (language: English)",
-        "- [ ] Thumbnail: a bright frame (feature map or title card) + 3-word hook",
+        f"- [ ] Thumbnail: `{episode.render_dir / 'thumbnail.jpg'}` (`explainer thumbnail {episode.slug}`)",
         f"- [ ] Category: {yt.get('category', 'Education')}; audience: not made for kids",
         "- [ ] End screen: link the next episode / subscribe",
         "- [ ] Add the video URL to README.md (Episodes table)",

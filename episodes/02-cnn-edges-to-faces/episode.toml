@@ -28,3 +28,14 @@ tags = ["CNN", "convolutional neural network", "max pooling", "ReLU", "feature m
         "face detection", "computer vision", "how AI works", "deep learning explained",
         "machine learning explained", "neural network layers", "AI explained", "Blender animation"]
 hashtags = ["#AI", "#MachineLearning", "#ComputerVision", "#DeepLearning"]
+
+[thumbnail]
+beat = 7
+fraction = 1.0
+look_at = [-2.4, 0, 0.3]
+distance = 11.0
+orbit = [-0.8, 0.3]
+hide = ["Score"]
+badge = "PART 2"
+lines = ["EDGES", "→ FACE"]
+highlight = 1

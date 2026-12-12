@@ -27,3 +27,14 @@ tags = ["CNN", "convolutional neural network", "edge detection", "computer visio
         "face detection", "how AI works", "machine learning explained", "deep learning",
         "convolution", "feature map", "neural network", "AI explained", "Blender animation"]
 hashtags = ["#AI", "#MachineLearning", "#ComputerVision", "#DeepLearning"]
+
+[thumbnail]
+beat = 2
+fraction = 0.97
+look_at = [-4.3, 0, 0]
+distance = 10.5
+orbit = [0.6, 0.3]
+hide = ["PixelCallout", "PixelCalloutTag"]
+badge = "PART 1"
+lines = ["YOUR FACE", "= NUMBERS"]
+highlight = 1

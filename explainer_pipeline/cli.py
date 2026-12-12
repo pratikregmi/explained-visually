@@ -97,6 +97,10 @@ def verify_video(ep):
     return all(ok for *_, ok in checks)
 
 
+def cmd_thumbnail(args):
+    print(blender.render_thumbnail(Episode.find(args.episode)))
+
+
 def cmd_verify(args):
     return 0 if verify_video(Episode.find(args.episode)) else 1
 
@@ -152,6 +156,7 @@ def build_parser():
     p.set_defaults(func=cmd_stills)
 
     for name, func, text in (("render", cmd_render, "render the full video"),
+                             ("thumbnail", cmd_thumbnail, "render the YouTube thumbnail (1280x720 JPEG)"),
                              ("verify", cmd_verify, "check the rendered video with ffprobe"),
                              ("captions", cmd_captions, "export SRT captions"),
                              ("youtube", cmd_youtube, "write the YouTube upload kit"),

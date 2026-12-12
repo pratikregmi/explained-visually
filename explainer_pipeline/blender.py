@@ -51,3 +51,12 @@ def render_video(episode, log_path=None):
     log_path = log_path or episode.render_dir / "render.log"
     _run([episode.scene_path, "-o", episode.render_prefix, "-a"], log_path)
     return episode.latest_video()
+
+
+def render_thumbnail(episode):
+    """1280x720 JPEG from the episode's own scene and its [thumbnail] settings."""
+    episode.render_dir.mkdir(parents=True, exist_ok=True)
+    out = episode.render_dir / "thumbnail.jpg"
+    _run([episode.scene_path, "--python-expr", "from explainer_kit.thumbnail import main; main()",
+          "--", episode.scene_path.parent, out])
+    return out

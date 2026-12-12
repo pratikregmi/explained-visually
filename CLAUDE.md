@@ -16,7 +16,7 @@ Repo for the **AI/ML Explainer** channel (tagline "AI, explained visually"). Por
 - `explainer_kit/` Blender-side toolkit (bpy), `explainer_pipeline/` CLI, `episodes/NN-slug/`
   (episode.toml, script.md, scene.py, voiceover/timings.json), `templates/episode/`, `docs/`.
 - Python env: `.venv` (uv, Python 3.12, `uv pip install -e ".[voice]"`). Run `.venv/bin/explainer ...`:
-  `list | new | voice | stills | render | verify | captions | youtube | publish`.
+  `list | new | voice | stills | render | thumbnail | verify | captions | youtube | publish`.
 - Blender 5.3.1 at /Applications/Blender.app/Contents/MacOS/Blender (not on PATH; the CLI finds it, or use $BLENDER).
 - Renders go to `renders/<slug>/` (git-ignored): `<slug>_0001-1800.mp4`, `.srt`, `youtube.md`, `stills/`.
 
@@ -51,5 +51,13 @@ Repo for the **AI/ML Explainer** channel (tagline "AI, explained visually"). Por
   ~20% and right ~12% (Shorts UI). CameraRig.label / visible_height assume landscape: don't use them in
   portrait (sensor fit AUTO puts the 36 mm sensor on the height: visible height = 0.72 × distance).
   `[youtube] related_video` adds the Shorts checklist in youtube.md.
-- Next up: a Short from episode 01; then episode 03 ("how a GPU runs a neural
+- Thumbnails: `explainer thumbnail NN` renders the episode's own scene at `[thumbnail]` (episode.toml:
+  beat/fraction, look_at, distance, orbit, hide, badge, lines, highlight) → renders/<slug>/thumbnail.jpg,
+  1280x720. Text left, visual right, 2 lines of 1-2 words, PART N badge in magenta.
+- FORMAT FROM EPISODE 03 ON (user decision 2026-12-13): one 70 s video = 4 segments × 15 s + a 10 s
+  outro (subscribe / next part). Each segment works alone as a Short (own hook in second 1, own payoff).
+  Same scene + same voice, rendered twice: 16:9 (YouTube) and 9:16 (vertical camera + layout); code cuts
+  the 9:16 render into 4 Shorts and adds a 2 s end card ("Part N of 4 · follow for part N+1"). No
+  re-generation for Shorts. Episodes 01-02 stay in the old 60 s format.
+- Next up: build the 70 s + Shorts pipeline, then episode 03 ("how a GPU runs a neural
   network" or another real-device explainer).
