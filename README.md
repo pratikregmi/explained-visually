@@ -59,8 +59,10 @@ explainer render 01            # renders/01-cnn-edge-detection/01-cnn-edge-detec
 explainer publish 01           # verify + .srt captions + youtube.md
 ```
 
-Start a new episode with `explainer new 02 how-a-gpu-works --title "How a GPU works"`, then write
-its `script.md` and `scene.py`. See [docs/workflow.md](docs/workflow.md).
+Start a new episode with `explainer new 03 how-a-gpu-works --title "How a GPU works"`, then write
+its `script.md` and `scene.py`. See [docs/workflow.md](docs/workflow.md). To post on YouTube, TikTok,
+Instagram and Facebook, see [docs/publishing-guide.md](docs/publishing-guide.md) and the per-video kits in
+[docs/social/](docs/social/).
 
 ## Repository layout
 
@@ -81,7 +83,7 @@ explainer_pipeline/     command-line pipeline (`explainer ...`)
   episode.py, audio.py, cli.py
 episodes/NN-slug/       one folder per video: episode.toml, script.md, scene.py, voiceover/timings.json
 templates/episode/      starting point for `explainer new`
-docs/                   workflow and style guide
+docs/                   workflow, style guide, publishing guide, social/ posting kits
 renders/                output (git-ignored)
 ```
 
