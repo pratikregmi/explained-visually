@@ -16,7 +16,8 @@ Repo for the **AI/ML Explainer** channel (tagline "AI, explained visually"). Por
 - `explainer_kit/` Blender-side toolkit (bpy), `explainer_pipeline/` CLI, `episodes/NN-slug/`
   (episode.toml, script.md, scene.py, voiceover/timings.json), `templates/episode/`, `docs/`.
 - Python env: `.venv` (uv, Python 3.12, `uv pip install -e ".[voice]"`). Run `.venv/bin/explainer ...`:
-  `list | new | voice | stills | render | thumbnail | verify | captions | youtube | publish`.
+  `list | new | voice | stills | render | shorts | thumbnail | verify | captions | youtube | publish`
+  (`stills`, `render`, `verify` take `--vertical` for the 9:16 version).
 - Blender 5.3.1 at /Applications/Blender.app/Contents/MacOS/Blender (not on PATH; the CLI finds it, or use $BLENDER).
 - Renders go to `renders/<slug>/` (git-ignored): `<slug>_0001-1800.mp4`, `.srt`, `youtube.md`, `stills/`.
 
@@ -59,5 +60,12 @@ Repo for the **AI/ML Explainer** channel (tagline "AI, explained visually"). Por
   Same scene + same voice, rendered twice: 16:9 (YouTube) and 9:16 (vertical camera + layout); code cuts
   the 9:16 render into 4 Shorts and adds a 2 s end card ("Part N of 4 · follow for part N+1"). No
   re-generation for Shorts. Episodes 01-02 stay in the old 60 s format.
-- Next up: build the 70 s + Shorts pipeline, then episode 03 ("how a GPU runs a neural
+- 70 s format in code: `[voice] slots` (voice.py places beat i at slot start + lead_in and refuses lines
+  that overflow), `explainer_kit.formats` (EXPLAINER_FORMAT env, `pick(landscape, portrait)`,
+  `resolution`), CameraRig is portrait-aware (labels lower + fit width; use label_space=False in portrait),
+  `explainer shorts` (pipeline/shorts.py: ffmpeg cut at slot_start..slot_end + Blender end card PNG, 2 s).
+  Each segment: first camera shot exactly at the boundary (15.0) and the last at boundary - 0.04, objects
+  cleared from boundary - 0.3 (clear_at), the hook on screen within the first frames.
+- Ep 03 render times: ~15 min per version (2100 frames).
+- Next up: episode 04 "how ChatGPT reads your words" (promised in ep 03's outro) ("how a GPU runs a neural
   network" or another real-device explainer).

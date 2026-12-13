@@ -1,0 +1,86 @@
+{
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "sample_rate": 48000,
+  "audio": "voiceover.wav",
+  "total_duration": 69.999,
+  "gap": 0.0,
+  "lead_in": 0.3,
+  "slots": [
+    15,
+    15,
+    15,
+    15,
+    10
+  ],
+  "words": 159,
+  "words_per_minute": 168.0,
+  "beats": [
+    {
+      "beat": 1,
+      "title": "Why a GPU",
+      "target_start": 0,
+      "text": "Why does AI need a GPU? Picture one genius chef cooking a thousand burgers, one by one. That's a CPU. Now picture a thousand cooks, each flipping one burger, all at once. That's a GPU.",
+      "file": "beats/beat01.wav",
+      "duration": 12.541,
+      "phonemes": "w\u02ccI d\u02c8\u028cz \u02c8A\u02ccI n\u02c8id \u0250 \u02a4\u02ccip\u02ccij\u02c8u? p\u02c8\u026ak\u02a7\u0259\u0279 w\u02c8\u028cn \u02a4\u02c8inj\u0259s \u0283\u02c8\u025bf k\u02c8\u028ak\u026a\u014b \u0250 \u03b8\u02c8Wz\u1d4and b\u02c8\u025c\u0279\u0261\u0259\u0279z, w\u02c8\u028cn bI w\u02c8\u028cn. \u00f0\u02c8\u00e6ts \u0250 s\u02ccip\u02ccij\u02c8u. n\u02c8W p\u02c8\u026ak\u02a7\u0259\u0279 \u0250 \u03b8\u02c8Wz\u1d4and k\u02c8\u028aks, \u02c8i\u02a7 fl\u02c8\u026ap\u026a\u014b w\u02c8\u028cn b\u02c8\u025c\u0279\u0261\u0259\u0279, \u02c8\u0254l \u00e6t w\u02c8\u028cns. \u00f0\u02c8\u00e6ts \u0250 \u02a4\u02ccip\u02ccij\u02c8u.",
+      "slot_start": 0.0,
+      "slot_end": 15.0,
+      "start": 0.3,
+      "end": 12.841
+    },
+    {
+      "beat": 2,
+      "title": "Inside the card",
+      "target_start": 15,
+      "text": "What's actually inside a graphics card? Under the fan sits one chip. Zoom in, and it's packed with thousands of tiny cores. Each one is simple. It can only multiply and add.",
+      "file": "beats/beat02.wav",
+      "duration": 11.184,
+      "phonemes": "w\u02cc\u028cts \u02c8\u00e6k\u02a7\u0259w\u0259li \u026ans\u02c8Id \u0250 \u0261\u0279\u02c8\u00e6f\u026aks k\u02c8\u0251\u0279d? \u02c8\u028cnd\u0259\u0279 \u00f0\u0259 f\u02c8\u00e6n s\u02c8\u026ats w\u02c8\u028cn \u02a7\u02c8\u026ap. z\u02c8um \u02c8\u026an, \u00e6nd \u026ats p\u02c8\u00e6kt w\u026a\u00f0 \u03b8\u02c8Wz\u1d4andz \u028cv t\u02c8Ini k\u02c8\u0254\u0279z. \u02c8i\u02a7 w\u02c8\u028cn \u026az s\u02c8\u026amp\u0259l. \u02cc\u026at k\u00e6n \u02c8Onli m\u02c8\u028clt\u0259pl\u02ccI \u00e6nd \u02c8\u00e6d.",
+      "slot_start": 15.0,
+      "slot_end": 30.0,
+      "start": 15.3,
+      "end": 26.484
+    },
+    {
+      "beat": 3,
+      "title": "Perfect for AI",
+      "target_start": 30,
+      "text": "So why is that perfect for AI? A neural network layer is just inputs times weights, all added up. Millions of them. Split the work across every core, and the whole layer is done in one go.",
+      "file": "beats/beat03.wav",
+      "duration": 12.062,
+      "phonemes": "s\u02ccO w\u02ccI \u026az \u00f0\u02c8\u00e6t p\u02c8\u025c\u0279f\u0259kt f\u0254\u0279 \u02c8A\u02ccI? \u0250 n\u02c8\u028a\u0279\u1d4al n\u02c8\u025btw\u02cc\u025c\u0279k l\u02c8A\u0259\u0279 \u026az \u02a4\u02c8\u028cst \u02c8\u026anp\u02cc\u028ats t\u02c8Imz w\u02c8Ats, \u02c8\u0254l \u02c8\u00e6d\u1d7bd \u02cc\u028cp. m\u02c8\u026alj\u0259nz \u028cv \u00f0\u02cc\u025bm. spl\u02c8\u026at \u00f0\u0259 w\u02c8\u025c\u0279k \u0259k\u0279\u02c8\u0254s \u02c8\u025bv\u0259\u0279i k\u02c8\u0254\u0279, \u00e6nd \u00f0\u0259 h\u02c8Ol l\u02c8A\u0259\u0279 \u026az d\u02c8\u028cn \u026an w\u02c8\u028cn \u0261\u02ccO.",
+      "slot_start": 30.0,
+      "slot_end": 45.0,
+      "start": 30.3,
+      "end": 42.362
+    },
+    {
+      "beat": 4,
+      "title": "Memory",
+      "target_start": 45,
+      "text": "Here's a GPU's biggest secret: it's not the cores. It's the memory. Cores are hungry. If numbers arrive slowly, they just wait. So fast memory sits right next to the chip, feeding them nonstop.",
+      "file": "beats/beat04.wav",
+      "duration": 12.584,
+      "phonemes": "h\u02c8\u026a\u0279z \u0250 \u02a4\u02ccip\u02ccij\u02c8uz b\u02c8\u026a\u0261\u1d7bst s\u02c8ik\u0279\u0259t: \u026ats n\u02cc\u0251t \u00f0\u0259 k\u02c8\u0254\u0279z. \u02cc\u026ats \u00f0\u0259 m\u02c8\u025bm\u0259\u0279i. k\u02c8\u0254\u0279z \u0251\u0279 h\u02c8\u028c\u014b\u0261\u0279i. \u02cc\u026af n\u02c8\u028cmb\u0259\u0279z \u0259\u0279\u02c8Iv sl\u02c8Oli, \u00f0A \u02a4\u02c8\u028cst w\u02c8At. s\u02ccO f\u02c8\u00e6st m\u02c8\u025bm\u0259\u0279i s\u02c8\u026ats \u0279\u02c8It n\u02c8\u025bkst t\u0259 \u00f0\u0259 \u02a7\u02c8\u026ap, f\u02c8id\u026a\u014b \u00f0\u02cc\u025bm n\u02cc\u0251nst\u02c8\u0251p.",
+      "slot_start": 45.0,
+      "slot_end": 60.0,
+      "start": 45.3,
+      "end": 57.884
+    },
+    {
+      "beat": 5,
+      "title": "Outro",
+      "target_start": 60,
+      "text": "Thousands of tiny cores, simple math, all at once. That's a GPU. Subscribe, and next time: how ChatGPT reads your words.",
+      "file": "beats/beat05.wav",
+      "duration": 8.414,
+      "phonemes": "\u03b8\u02c8Wz\u1d4andz \u028cv t\u02c8Ini k\u02c8\u0254\u0279z, s\u02c8\u026amp\u0259l m\u02c8\u00e6\u03b8, \u02c8\u0254l \u00e6t w\u02c8\u028cns. \u00f0\u02c8\u00e6ts \u0250 \u02a4\u02ccip\u02ccij\u02c8u. s\u0259bsk\u0279\u02c8Ib, \u00e6nd n\u02c8\u025bkst t\u02c8Im: h\u02ccW \u02a7\u02c8\u00e6t \u02a4\u02ccip\u02ccit\u02c8i \u0279\u02c8idz j\u028a\u0279 w\u02c8\u025c\u0279dz.",
+      "slot_start": 60.0,
+      "slot_end": 70.0,
+      "start": 60.3,
+      "end": 68.714
+    }
+  ]
+}

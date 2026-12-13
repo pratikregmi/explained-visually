@@ -92,6 +92,27 @@ def _silence(seconds):
     return b"\x00\x00" * int(seconds * SAMPLE_RATE)
 
 
+def _place_in_slots(episode, beats, slots, settings):
+    """70 s + Shorts format: beat i starts lead_in after the start of slot i (15 s segments, 10 s outro),
+    so every segment boundary falls in silence and can be cut into a Short."""
+    if len(slots) != len(beats):
+        raise SystemExit(f"[voice] slots has {len(slots)} entries but script.md has {len(beats)} beats")
+    margin = settings.get("slot_margin", 0.4)
+    too_long = [f"beat {b['beat']}: {b['duration']:.2f}s > {slot - settings['lead_in'] - margin:.2f}s"
+                for b, slot in zip(beats, slots) if b["duration"] > slot - settings["lead_in"] - margin]
+    if too_long:
+        raise SystemExit("Narration doesn't fit its slot (trim words or raise speed):\n  " + "\n  ".join(too_long))
+    audio, clock = bytearray(), 0.0
+    for beat, slot in zip(beats, slots):
+        beat["slot_start"], beat["slot_end"] = round(clock, 3), round(clock + slot, 3)
+        beat["start"] = round(clock + settings["lead_in"], 3)
+        beat["end"] = round(beat["start"] + beat["duration"], 3)
+        audio += _silence(settings["lead_in"]) + _read_frames(episode.voice_dir / beat["file"])
+        audio += _silence(slot - settings["lead_in"] - beat["duration"])
+        clock += slot
+    return audio
+
+
 def build_voiceover(episode, **overrides):
     """Generate every beat, join them and write timings.json. Returns the timings dict."""
     settings = {**DEFAULTS, **episode.voice_settings,
@@ -115,18 +136,22 @@ def build_voiceover(episode, **overrides):
                           "duration": round(duration_seconds(clip), 3), "phonemes": phonemes})
 
     speech = sum(b["duration"] for b in beats)
-    gap = fit_gap(speech, len(beats), settings)
-    audio = bytearray(_silence(settings["lead_in"]))
-    clock = settings["lead_in"]
-    for i, beat in enumerate(beats):
-        beat["start"] = round(clock, 3)
-        audio += _read_frames(episode.voice_dir / beat["file"])
-        clock += beat["duration"]
-        beat["end"] = round(clock, 3)
-        if i < len(beats) - 1:
-            audio += _silence(gap)
-            clock += gap
-    audio += _silence(settings["tail"])
+    slots = settings.get("slots")
+    if slots:
+        audio, gap = _place_in_slots(episode, beats, slots, settings), 0.0
+    else:
+        gap = fit_gap(speech, len(beats), settings)
+        audio = bytearray(_silence(settings["lead_in"]))
+        clock = settings["lead_in"]
+        for i, beat in enumerate(beats):
+            beat["start"] = round(clock, 3)
+            audio += _read_frames(episode.voice_dir / beat["file"])
+            clock += beat["duration"]
+            beat["end"] = round(clock, 3)
+            if i < len(beats) - 1:
+                audio += _silence(gap)
+                clock += gap
+        audio += _silence(settings["tail"])
     with wave.open(str(episode.voiceover_path), "wb") as out:
         out.setnchannels(1)
         out.setsampwidth(2)
@@ -139,7 +164,7 @@ def build_voiceover(episode, **overrides):
         "speed": settings.get("speed") if settings["engine"] == "kokoro" else None,
         "sample_rate": SAMPLE_RATE, "audio": episode.voiceover_path.name,
         "total_duration": round(duration_seconds(episode.voiceover_path), 3),
-        "gap": round(gap, 3), "lead_in": settings["lead_in"],
+        "gap": round(gap, 3), "lead_in": settings["lead_in"], "slots": slots,
         "words": words, "words_per_minute": round(words / speech * 60, 1),
         "beats": beats,
     }

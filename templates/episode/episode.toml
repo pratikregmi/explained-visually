@@ -1,20 +1,26 @@
 title = "{{title}}"
 
+# 70 s + Shorts format: 4 segments of 15 s (each one is also a Short) + a 10 s outro.
 [video]
 fps = 30
-seconds = 60
+seconds = 70
 width = 1920
 height = 1080
 
 [voice]
 engine = "kokoro"
 voice = "af_heart"
-speed = 1.0
+speed = 0.95
 lead_in = 0.3
-target_total = 59.0
+slots = [15, 15, 15, 15, 10]       # one beat per slot (~36 words per 15 s, ~21 for the outro)
 
 [voice.pronunciations]
 "AI/ML Explainer" = "A.I. M.L. Explainer."
+
+[shorts]
+count = 4
+titles = ["Short 1 title", "Short 2 title", "Short 3 title", "Short 4 title"]
+next = "the next episode"
 
 [youtube]
 title = "{{title}}"
@@ -24,3 +30,13 @@ One-line hook. Two lines on what the viewer will see inside the system.
 category = "Education"
 tags = ["AI explained", "how it works", "Blender animation"]
 hashtags = ["#AI", "#HowItWorks"]
+
+[thumbnail]
+beat = 2
+fraction = 0.6
+look_at = [-1.5, 0, 0]
+distance = 8.0
+orbit = [0.3, 0.15]
+badge = "TOPIC"
+lines = ["TWO", "WORDS"]
+highlight = 1

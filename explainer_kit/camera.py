@@ -32,11 +32,21 @@ class CameraRig:
         track.up_axis = "UP_Y"
         scene.camera = self.camera
 
-    def visible_height(self, distance):
-        """Height of the world visible at ``distance`` (for 16:9 or any aspect)."""
+    @property
+    def portrait(self):
         render = self.scene.render
-        aspect = render.resolution_y / render.resolution_x
-        return distance * self.camera.data.sensor_width * aspect / self.camera.data.lens
+        return render.resolution_y > render.resolution_x
+
+    def visible_height(self, distance):
+        """Height of the world visible at ``distance``. The 36 mm sensor spans the longer side
+        (sensor fit AUTO): the width in landscape, the height in portrait."""
+        render = self.scene.render
+        full = distance * self.camera.data.sensor_width / self.camera.data.lens
+        return full if self.portrait else full * render.resolution_y / render.resolution_x
+
+    def visible_width(self, distance):
+        render = self.scene.render
+        return self.visible_height(distance) * render.resolution_x / render.resolution_y
 
     def shot(self, frame, look_at, distance, orbit=(0.0, 0.0), label_space=True):
         x, y, z = look_at
@@ -45,11 +55,20 @@ class CameraRig:
         keyframe(self.camera, "location", frame, (x + orbit[0], y - distance, z + shift + orbit[1]))
 
     def label(self, body, frame_in, frame_out, text_material, underline_material,
-              size=0.11, height=0.40, depth=3.0, name=None):
-        """Title-style label at the top of the frame with a growing underline."""
+              size=0.11, height=None, depth=3.0, name=None):
+        """Title-style label at the top of the frame with a growing underline.
+
+        In portrait it sits lower (below the Shorts top bar) and shrinks to fit the narrow width.
+        """
         name = name or "Label_" + "".join(ch for ch in body if ch.isalnum())[:16]
+        if height is None:
+            half_h = self.visible_height(depth) / 2
+            height = half_h * (0.70 if self.portrait else 0.66)
         text = create_text(name, body, (0, height, -depth), size, text_material, self.camera,
                            align_y="BOTTOM_BASELINE", face_camera=False)
+        max_width = self.visible_width(depth) * 0.82
+        if measure(text).x > max_width:
+            text.data.size *= max_width / measure(text).x
         width = measure(text).x + 0.08
         bar = create_rect(name + "_Underline", 1, 1, underline_material, (0, height - 0.025, -depth), self.camera)
         bar.rotation_euler = (math.pi / 2, 0, 0)          # face the camera

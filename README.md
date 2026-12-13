@@ -24,6 +24,7 @@ script.md ──► explainer voice ──► timings.json ──► scene.py (B
 | 01 | [How your phone finds faces: CNN edge detection](episodes/01-cnn-edge-detection) | Phone camera → pixels as numbers → a 3×3 filter sliding and multiplying → feature map → layers inside the phone's AI chip | rendered |
 | 02 | [From edges to faces: how a CNN sees you (Part 2)](episodes/02-cnn-edges-to-faces) | Many filters → ReLU → max pooling → layer 2 shapes → layer 3 face parts → a 98% face score | rendered |
 | 02s | [Short: How your phone knows it's you](episodes/02s-short-edges-to-faces) | 15 s vertical (1080×1920) looping teaser for Part 2: edges → shapes → face parts → 98% | rendered |
+| 03 | [How a GPU runs AI](episodes/03-how-a-gpu-runs-ai) | 70 s + 4 Shorts: CPU vs GPU → inside a graphics card → a layer split across the cores → memory feeds the cores | rendered |
 
 ## Features
 

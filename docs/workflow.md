@@ -1,5 +1,17 @@
 # Workflow: from idea to YouTube
 
+> **Format from episode 03 on: 70 s + 4 Shorts.** One script with 5 beats: four 15 s segments (each one also a
+> Short, with its own hook) and a 10 s outro. `[voice] slots = [15, 15, 15, 15, 10]` puts each beat in its own
+> slot, so every cut falls in silence. Then:
+>
+>     explainer voice 03
+>     explainer stills 03 && explainer stills 03 --vertical     # review both layouts
+>     explainer render 03 && explainer render 03 --vertical     # 16:9 video + 9:16 version
+>     explainer publish 03 && explainer shorts 03 && explainer thumbnail 03
+>
+> `shorts` cuts the vertical render at the slot boundaries, adds a 2 s end card ("Part 1 of 4 · follow for
+> part 2") and writes `renders/<slug>/shorts/shorts.md`. Episodes 01-02 use the older 60 s format below.
+
 Each episode runs through the same seven steps. Steps 2-7 are `explainer` commands.
 
 ## 1. Script (`episodes/NN-slug/script.md`)

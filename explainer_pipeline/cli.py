@@ -61,26 +61,36 @@ def cmd_voice(args):
 def cmd_stills(args):
     ep = Episode.find(args.episode)
     frames = args.frames or blender.midpoint_frames(_timings(ep), ep.video["fps"])
-    for path in blender.render_stills(ep, frames, args.out):
+    for path in blender.render_stills(ep, frames, args.out, vertical=args.vertical):
         print(path)
 
 
 def cmd_render(args):
     ep = Episode.find(args.episode)
-    print(f"Rendering {ep.slug} (log: {ep.render_dir / 'render.log'}) ...", flush=True)
-    video = blender.render_video(ep)
+    print(f"Rendering {ep.slug}{' (vertical)' if args.vertical else ''} ...", flush=True)
+    video = blender.render_video(ep, vertical=args.vertical)
     print(video)
 
 
-def verify_video(ep):
-    video = ep.latest_video()
+def cmd_shorts(args):
+    from . import shorts
+    ep = Episode.find(args.episode)
+    ok = verify_video(ep, vertical=True)
+    for path, duration, w, h in shorts.make_shorts(ep, _timings(ep)):
+        print(f"  {path.name}: {duration:.2f}s {w}x{h}")
+    print(ep.shorts_dir / "shorts.md")
+    return 0 if ok else 1
+
+
+def verify_video(ep, vertical=False):
+    video = ep.latest_video(vertical)
     if not video:
         raise SystemExit(f"No render in {ep.render_dir}")
     info = probe(video)
     streams = {s["codec_type"]: s for s in info["streams"]}
     v, a = streams.get("video", {}), streams.get("audio")
     num, den = map(int, v.get("r_frame_rate", "0/1").split("/"))
-    want = ep.video
+    want = ep.video_spec(vertical)
     checks = [
         ("duration", f"{float(info['format']['duration']):.2f}s",
          abs(float(info["format"]["duration"]) - want["seconds"]) < 0.5),
@@ -102,7 +112,7 @@ def cmd_thumbnail(args):
 
 
 def cmd_verify(args):
-    return 0 if verify_video(Episode.find(args.episode)) else 1
+    return 0 if verify_video(Episode.find(args.episode), getattr(args, "vertical", False)) else 1
 
 
 def cmd_captions(args):
@@ -153,11 +163,24 @@ def build_parser():
     p.add_argument("episode")
     p.add_argument("frames", nargs="*", type=int)
     p.add_argument("--out")
+    p.add_argument("--vertical", action="store_true", help="the 9:16 layout (70 s + Shorts episodes)")
     p.set_defaults(func=cmd_stills)
 
-    for name, func, text in (("render", cmd_render, "render the full video"),
-                             ("thumbnail", cmd_thumbnail, "render the YouTube thumbnail (1280x720 JPEG)"),
-                             ("verify", cmd_verify, "check the rendered video with ffprobe"),
+    p = sub.add_parser("render", help="render the full video")
+    p.add_argument("episode")
+    p.add_argument("--vertical", action="store_true", help="render the 9:16 version for Shorts")
+    p.set_defaults(func=cmd_render)
+
+    p = sub.add_parser("verify", help="check the rendered video with ffprobe")
+    p.add_argument("episode")
+    p.add_argument("--vertical", action="store_true")
+    p.set_defaults(func=cmd_verify)
+
+    p = sub.add_parser("shorts", help="cut the vertical render into Shorts with end cards")
+    p.add_argument("episode")
+    p.set_defaults(func=cmd_shorts)
+
+    for name, func, text in (("thumbnail", cmd_thumbnail, "render the YouTube thumbnail (1280x720 JPEG)"),
                              ("captions", cmd_captions, "export SRT captions"),
                              ("youtube", cmd_youtube, "write the YouTube upload kit"),
                              ("publish", cmd_publish, "verify + captions + youtube")):

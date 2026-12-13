@@ -1,0 +1,48 @@
+title = "How a GPU runs AI"
+
+# 70 s + Shorts format: 4 segments of 15 s (each one is also a Short) + a 10 s outro.
+[video]
+fps = 30
+seconds = 70
+width = 1920
+height = 1080
+
+[voice]
+engine = "kokoro"
+voice = "af_heart"
+speed = 0.95
+lead_in = 0.3
+slots = [15, 15, 15, 15, 10]       # one beat per slot: segment boundaries fall in silence
+
+[voice.pronunciations]
+"AI/ML Explainer" = "A.I. M.L. Explainer."
+"ChatGPT" = "Chat G.P.T."
+
+[shorts]
+count = 4
+titles = ["Why AI needs a GPU (not a CPU)",
+          "What's inside a graphics card?",
+          "Why GPUs are perfect for AI",
+          "A GPU's biggest secret isn't its cores"]
+next = "how ChatGPT reads your words"
+
+[youtube]
+title = "How a GPU Runs AI, Explained Visually in 70 Seconds"
+description = """
+Why does AI need a GPU? We open up a graphics card: under the fan sits one chip with thousands of tiny cores, each doing simple multiply-and-add.
+A neural network layer is exactly that kind of math, split across every core at once, and fed by super-fast memory right next to the chip.
+"""
+category = "Education"
+tags = ["GPU", "how a GPU works", "GPU vs CPU", "graphics card", "CUDA cores", "AI hardware",
+        "neural network", "matrix multiplication", "HBM memory", "how AI works", "AI explained",
+        "deep learning hardware", "Blender animation"]
+hashtags = ["#AI", "#GPU", "#MachineLearning", "#Tech"]
+
+[thumbnail]
+seconds = 21.82                 # segment 2: the chip's cores light up on "thousands"
+look_at = [-1.55, 0, 0.05]
+distance = 6.2
+orbit = [0.3, 0.15]
+badge = "AI HARDWARE"
+lines = ["INSIDE", "A GPU"]
+highlight = 1

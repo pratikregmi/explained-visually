@@ -78,6 +78,18 @@ class Episode:
         return {"fps": 30, "seconds": 60, "width": 1920, "height": 1080, **self.config.get("video", {})}
 
     @property
+    def has_vertical(self):
+        """Episodes in the 70 s + Shorts format also render a 9:16 version ([shorts] in episode.toml)."""
+        return "shorts" in self.config
+
+    def video_spec(self, vertical=False):
+        """Expected video settings; the vertical render swaps width and height."""
+        spec = dict(self.video)
+        if vertical:
+            spec["width"], spec["height"] = sorted((spec["width"], spec["height"]))
+        return spec
+
+    @property
     def voice_settings(self):
         return self.config.get("voice", {})
 
@@ -115,8 +127,20 @@ class Episode:
         """Blender -o prefix; Blender appends the frame range, e.g. _0001-1800.mp4."""
         return self.render_dir / f"{self.slug}_"
 
-    def latest_video(self):
-        videos = sorted(self.render_dir.glob(f"{self.slug}_*.mp4"), key=lambda p: p.stat().st_mtime)
+    @property
+    def vertical_dir(self):
+        return self.render_dir / "vertical"
+
+    @property
+    def shorts_dir(self):
+        return self.render_dir / "shorts"
+
+    def output_prefix(self, vertical=False):
+        return self.vertical_dir / f"{self.slug}_vertical_" if vertical else self.render_prefix
+
+    def latest_video(self, vertical=False):
+        folder = self.vertical_dir if vertical else self.render_dir
+        videos = sorted(folder.glob(f"{self.slug}_*.mp4"), key=lambda p: p.stat().st_mtime) if folder.exists() else []
         return videos[-1] if videos else None
 
     # --- script -------------------------------------------------------------
